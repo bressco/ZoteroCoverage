@@ -95,7 +95,7 @@ jobs:
           push: true
           tags: ${{ needs.create-tag.outputs.image }}:tmp-${{ matrix.arch }}
           cache-from: type=gha,scope=${{ matrix.platform }}
-          cache-to: type=gha,mode=max,scope=${{ matrix.platform }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.platform }},ignore-error=true
 
   publish-image:
     needs: [create-tag, docker]
