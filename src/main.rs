@@ -74,10 +74,11 @@ fn format_pr_comment(report: &Report) -> String {
             report.uncited.len(),
             report.total_bibliography
         ));
-        out.push_str("The following sources in the bibliography are not cited in the document:\n");
+        out.push_str("<details><summary>The following sources in the bibliography are not cited in the document:</summary>\n");
         for d in &report.uncited {
             out.push_str(&format!("- `@{}`\n", d));
         }
+        out.push_str("</details>");
     }
     out
 }
