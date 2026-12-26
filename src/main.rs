@@ -78,7 +78,7 @@ fn format_pr_comment(report: &Report) -> String {
         for d in &report.uncited {
             out.push_str(&format!("- `@{}`\n", d));
         }
-        out.push_str("</details>");
+        out.push_str("</details>\n");
     }
     out
 }
@@ -930,9 +930,10 @@ mod tests {
         let out = format_output(&report, &OutputFormat::Pr).unwrap();
         let expected = "<!-- zoterocoverage -->\n\
                         ## [Fail] ZoteroCoverage: 2 of 5 sources not cited\n\n\
-                        The following sources in the bibliography are not cited in the document:\n\
+                        <details><summary>The following sources in the bibliography are not cited in the document:</summary>\n\
                         - `@Bomhard.2024b`\n\
-                        - `@Alexander.2024`\n";
+                        - `@Alexander.2024`\n\
+                        </details>\n";
         assert_eq!(out, expected);
     }
 
